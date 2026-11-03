@@ -1,0 +1,15 @@
+{
+  "name": "kurdishtech.org",
+  "private": true,
+  "type": "module",
+  "description": "The official Kurdish Tech website (kurdishtech.org).",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "build": "node build.mjs",
+    "logo": "python scripts/make-logo.py",
+    "og": "node scripts/make-og.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
