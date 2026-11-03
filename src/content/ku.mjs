@@ -9,7 +9,7 @@ export default {
     kicker: "Serbixwe · Ne-qezenckar · Çavkaniya vekirî",
     title: "Pêşeroja dîjîtal a <em>zimanê kurdî</em>",
     lead:
-      "Kurdish Tech ferheng, dane, amûr û modelên vekirî ava dike, da ku kurdî di teknolojiya nûjen û zekaya çêkirî de cihê xwe bigire.",
+      "Kurdish Tech ferheng, dane, amûr û modelên vekirî ava dike, da ku kurdî di teknolojiya nûjen û zîrekiya çêkirî de cihê xwe bigire.",
     cta1: "Karên me bibîne",
     cta2: "Bota Telegramê biceribîne",
   },
@@ -19,13 +19,13 @@ export default {
     million: "M",
     words: "peyv di Ferhenga me de",
     docs: "belgeyên paqij di korpusa me ya vekirî de",
-    corpusWords: "peyvên kurdî ji bo perwerdekirina zekaya çêkirî",
+    corpusWords: "peyvên kurdî ji bo perwerdekirina zîrekiya çêkirî",
     dialects: "zarava: Kurmancî, Soranî, Zazakî",
   },
   work: {
     kicker: "Karên me",
     title: "Amûrên ku <em>îro</em> dixebitin",
-    lead: "Her tiştê ku em ava dikin belaş û vekirî ye: kod li ser GitHubê, dane li ser Hugging Faceê.",
+    lead: "Her tiştê ku em ava dikin belaş û vekirî ye: kod li ser GitHubê, dane li ser Hugging Face.",
     tags: { live: "Çalak", data: "Daneyên vekirî", code: "Çavkaniya vekirî" },
   },
   projects: {
@@ -43,12 +43,12 @@ export default {
     corpus: {
       name: "KurdishCorpus-clean",
       desc: "Korpuseke mezin a nivîsên kurdî yên paqijkirî: 2.7 milyon belge û 828 milyon peyv, ji bo perwerdekirina modelên zimanî.",
-      cta: "Li ser Hugging Faceê bibîne",
+      cta: "Li ser Hugging Face bibîne",
       caption: "Para peyvan li gorî zaravayan",
     },
     tokenizers: {
       name: "Tokenîzerên kurdî",
-      desc: "Çar tokenîzer ku li ser kurdî hatine perwerdekirin, da ku zekaya çêkirî peyveke kurdî bi perçeyên kêmtir bixwîne.",
+      desc: "Çar tokenîzer ku li ser kurdî hatine perwerdekirin, da ku zîrekiya çêkirî peyveke kurdî bi perçeyên kêmtir bixwîne.",
       cta: "Modelan bibîne",
     },
     metrics: {
@@ -75,7 +75,7 @@ export default {
   },
   tokens: {
     kicker: "Çima girîng e",
-    title: "Kurdî ji bo zekaya çêkirî <em>bihatir</em> e",
+    title: "Kurdî ji bo zîrekiya çêkirî <em>bihatir</em> e",
     lead:
       "Modelên mezin peyveke kurdî dikin gelek perçe (token). Her perçeyek zêde lêçûnê bilind dike û bersivê hêdî dike. Tokenîzerên me vê valahiyê teng dikin.",
     unit: "perçe ji bo her peyvê",
@@ -88,7 +88,7 @@ export default {
   mission: {
     kicker: "Armanca me",
     statement:
-      "Her ziman heqê cihekî di teknolojiyê de heye. Kurdî ji aliyê 30 heta 40 milyon kesan ve tê axaftin, lê ji bo zekaya çêkirî hê jî zimanekî <em>kêm-çavkanî</em> ye.",
+      "Her ziman heqê cihekî di teknolojiyê de heye. Kurdî ji aliyê 30 heta 40 milyon kesan ve tê axaftin, lê ji bo zîrekiya çêkirî hê jî zimanekî <em>kêm-çavkanî</em> ye.",
     pillars: [
       { title: "Daneyên vekirî", body: "Korpus, ferheng û setên nirxandinê bi lîsansên zelal, ji bo her kesî." },
       { title: "Amûrên rojane", body: "Ferheng, bot, rastnivîs û klavye: teknolojiya ku mirov her roj bi kar tînin." },
@@ -99,10 +99,8 @@ export default {
   roadmap: {
     title: "Rêya me",
     done: "Qediya",
-    now: "Niha",
     next: "Paşê",
     doneItems: ["Ferheng", "Bota Telegramê", "KurdishCorpus-clean", "Çar tokenîzer", "Kurdish NLP Metrics", "Rastnivîs", "Kurdle", "Klavyeya Kurmancî"],
-    nowItems: ["kurdishtech.org û subdomainên projeyan", "Rastnivîs li firoşgehên gerokan", "Daneyên zêdetir ji bo Zazakî"],
     nextItems: ["Daneyeke dengî ya civakî", "Pîvandina werger û naskirina deng"],
   },
   values: {

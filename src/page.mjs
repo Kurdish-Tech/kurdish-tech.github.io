@@ -294,7 +294,6 @@ const mission = (t) => `
     <div class="roadmap">
       ${[
         ["done", t.roadmap.done, t.roadmap.doneItems],
-        ["now", t.roadmap.now, t.roadmap.nowItems],
         ["next", t.roadmap.next, t.roadmap.nextItems],
       ]
         .map(

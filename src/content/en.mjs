@@ -99,10 +99,8 @@ export default {
   roadmap: {
     title: "Our path",
     done: "Done",
-    now: "Now",
     next: "Next",
     doneItems: ["Ferheng dictionary", "Telegram bot", "KurdishCorpus-clean", "Four tokenizers", "Kurdish NLP Metrics", "Spell checker", "Kurdle", "Keyboard layout"],
-    nowItems: ["kurdishtech.org and project subdomains", "Spell checker in the browser stores", "More Zazakî data"],
     nextItems: ["A community speech dataset", "Metrics for translation and speech recognition"],
   },
   values: {
