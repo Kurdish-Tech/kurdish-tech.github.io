@@ -62,6 +62,24 @@ const ICONS = {
 };
 const icon = (name, cls = "") =>
   `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
+
+/**
+ * The platforms' own marks, filled rather than stroked, because people recognise these
+ * by shape alone — a generic glyph for GitHub reads as "code", not as GitHub.
+ */
+const BRANDS = {
+  github:
+    '<path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/>',
+  huggingface:
+    '<path d="M12 2.6a9 9 0 0 0-8.4 12.2c-.4-.3-.9-.4-1.4-.2-.8.3-1 1.3-.6 2.2l1.5 2.8c.5.9 1.4 1.6 2.4 1.8l2.6.5c.3.1.6.1.9.1h5c.3 0 .6 0 .9-.1l2.6-.5c1-.2 1.9-.9 2.4-1.8l1.5-2.8c.4-.9.2-1.9-.6-2.2-.5-.2-1 0-1.4.2A9 9 0 0 0 12 2.6Zm-2.9 6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Zm5.8 0a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Zm-7 4.9h8.2c.5 0 .8.5.6.9a5.2 5.2 0 0 1-9.4 0c-.2-.4.1-.9.6-.9Z"/>',
+  instagram:
+    '<path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.8-.1Zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.3-.5.2-.9.4-1.2.8-.4.3-.6.7-.8 1.2-.1.4-.3 1-.3 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.3 2.1.2.5.4.9.8 1.2.3.4.7.6 1.2.8.4.1 1 .3 2.1.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.3.5-.2.9-.4 1.2-.8.4-.3.6-.7.8-1.2.1-.4.3-1 .3-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.3-2.1a3.3 3.3 0 0 0-.8-1.2 3.3 3.3 0 0 0-1.2-.8c-.4-.1-1-.3-2.1-.3-1.2-.1-1.6-.1-4.7-.1Zm0 3.1a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.7a3.3 3.3 0 1 0 0 6.5 3.3 3.3 0 0 0 0-6.5Zm5.2-3a1.2 1.2 0 1 1 0 2.3 1.2 1.2 0 0 1 0-2.3Z"/>',
+  telegram:
+    '<path d="M21.9 4.3 18.9 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.2.3-.5.5-1 .5l.3-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L6.1 13.1l-4.5-1.4c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.2 1.5Z"/>',
+};
+
+const brand = (name) =>
+  `<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">${BRANDS[name]}</svg>`;
 const arrow = icon("arrow", "ico-arrow");
 
 const ext = (href) => `href="${href}" target="_blank" rel="noopener"`;
@@ -139,6 +157,19 @@ const card = (t, [key, tag, href], i) => {
 };
 
 // ── Sections ─────────────────────────────────────────────────────────────────────────────────
+/** Where to find us, as icon-only links. Labelled, since an icon alone names nothing. */
+const ACCOUNTS = [
+  ["github", "GitHub", L.github],
+  ["huggingface", "Hugging Face", L.huggingface],
+  ["instagram", "Instagram", L.instagram],
+  ["telegram", "Telegram", L.telegram],
+];
+
+const accounts = (t, cls = "") => `
+  <div class="social ${cls}" role="group" aria-label="${t.nav.accounts}">
+    ${ACCOUNTS.map(([ic, label, href]) => `<a ${ext(href)} aria-label="${label}" title="${label}">${brand(ic)}</a>`).join("")}
+  </div>`;
+
 const nav = (t, lang) => `
 <header class="nav">
   <div class="wrap nav-in">
@@ -148,6 +179,7 @@ const nav = (t, lang) => `
       <a href="${lang.path}#mission">${t.nav.mission}</a>
       <a href="${lang.path}#join">${t.nav.join}</a>
       <a href="${lang.path}#contact">${t.nav.contact}</a>
+      ${accounts(t)}
       <div class="lang" role="group" aria-label="${t.nav.lang}">
         ${LANGS.map((l) => `<a href="${l.path}" hreflang="${l.code}" lang="${l.code}" title="${l.label}"${l.code === lang.code ? ' aria-current="page"' : ""}>${l.short}</a>`).join("")}
       </div>

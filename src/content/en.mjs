@@ -4,7 +4,7 @@ export default {
     description:
       "Kurdish Tech is an independent, non-profit, open-source organization building open dictionaries, datasets, tools and models for Kurdish: Kurmancî, Soranî and Zazakî.",
   },
-  nav: { work: "Our work", mission: "Mission", join: "Get involved", contact: "Contact", menu: "Menu", lang: "Language" },
+  nav: { work: "Our work", mission: "Mission", join: "Get involved", contact: "Contact", accounts: "Our accounts", menu: "Menu", lang: "Language" },
   hero: {
     kicker: "Independent · Non-profit · Open source",
     title: "The digital future of the <em>Kurdish language</em>",

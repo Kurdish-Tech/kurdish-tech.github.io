@@ -282,6 +282,31 @@ html[lang="ar"] .btn {
 .nav-links > a:hover::after {
   transform: scaleX(1);
 }
+/* Where to find us, in the header. Icon-only, so each link carries its own label. */
+.social {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--muted);
+  transition: color 0.25s, background 0.25s;
+}
+.social a:hover {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+.nav-in .social {
+  padding-inline-start: 12px;
+  margin-inline-start: 4px;
+  border-inline-start: 1px solid var(--line-2);
+}
+
 .lang {
   display: flex;
   gap: 2px;
@@ -1665,7 +1690,9 @@ html[lang="ar"] .nf h1 {
     align-items: stretch;
     gap: 0;
     padding: 12px var(--gutter) 28px;
-    background: rgba(11, 13, 18, 0.97);
+    /* Opaque, not near-opaque: the hero's gold glow sits right behind this panel
+       and reads through even a few percent of transparency. */
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
     opacity: 0;
     visibility: hidden;
@@ -1689,6 +1716,16 @@ html[lang="ar"] .nf h1 {
   .lang {
     align-self: flex-start;
     margin-top: 20px;
+  }
+  /* In the dropdown the icons sit on their own row, not squeezed beside the links. */
+  .nav-in .social {
+    padding: 14px 0 0;
+    margin: 0;
+    border-inline-start: 0;
+  }
+  .social a {
+    width: 44px;
+    height: 44px;
   }
   .tok-grid,
   .roadmap {

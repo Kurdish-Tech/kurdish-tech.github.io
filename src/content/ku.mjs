@@ -4,7 +4,7 @@ export default {
     description:
       "Kurdish Tech rêxistineke serbixwe, ne-qezenckar û bi çavkaniya vekirî ye. Em ferheng, dane, amûr û modelên vekirî ji bo kurdî ava dikin: Kurmancî, Soranî û Zazakî.",
   },
-  nav: { work: "Karên me", mission: "Armanc", join: "Beşdar bibe", contact: "Têkilî", menu: "Menû", lang: "Ziman" },
+  nav: { work: "Karên me", mission: "Armanc", join: "Beşdar bibe", contact: "Têkilî", accounts: "Hesabên me", menu: "Menû", lang: "Ziman" },
   hero: {
     kicker: "Serbixwe · Ne-qezenckar · Çavkaniya vekirî",
     title: "Pêşeroja dîjîtal a <em>zimanê kurdî</em>",
