@@ -11,6 +11,7 @@ export const SITE = {
     ferheng: "https://kurdish-tech.github.io/ferheng/",
     bot: "https://t.me/FerhengKurdiBot",
     corpus: "https://huggingface.co/datasets/kurdish-tech/KurdishCorpus-clean",
+    grammarEval: "https://huggingface.co/datasets/kurdish-tech/kurdish-grammar-eval",
     tokenizers: "https://huggingface.co/kurdish-tech",
     metrics: "https://github.com/Kurdish-Tech/kurdish-nlp-metrics",
     spell: "https://github.com/Kurdish-Tech/kurdish-spell-checker-extension",
@@ -19,8 +20,13 @@ export const SITE = {
     github: "https://github.com/Kurdish-Tech",
     huggingface: "https://huggingface.co/kurdish-tech",
     instagram: "https://www.instagram.com/kurdishtech_org/",
+    // Opens a DM with the account in the app (or after sign-in on the web).
+    instagramDm: "https://ig.me/m/kurdishtech_org",
     telegram: "https://t.me/KurdishTechOrg",
+    commonVoice: "https://commonvoice.mozilla.org/kmr",
   },
+  // Sub-pages, relative to each language's root (/, /ar/, /en/).
+  pages: { contributors: "contributors/" },
   // Measured numbers. Sources: Ferheng README, KurdishCorpus-clean card, kurdish-nlp-metrics README.
   numbers: {
     words: 456639,

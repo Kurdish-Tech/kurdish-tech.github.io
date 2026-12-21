@@ -59,6 +59,12 @@ const ICONS = {
   bot: '<rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V4.5M9 13h.01M15 13h.01" stroke-width="2"/><path d="M9.5 16.2h5"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  review: '<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9.5 4V3h5v1"/><path d="m9 12.5 2 2 4-4.5"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+  translate: '<path d="M4 6h9M8.5 4v2c0 4-2 7-4.5 8.5M6.5 10c1.2 2 3 3.4 5 4"/><path d="m13 20 3.5-8 3.5 8M14.2 17.5h4.6"/>',
+  pen: '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/><path d="m13.5 7 3 3"/>',
+  bug: '<rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v8M3.5 13H7M17 13h3.5M4.5 8.5 7.3 10M19.5 8.5 16.7 10M4.5 19l2.8-1.8M19.5 19l-2.8-1.8"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
 };
 const icon = (name, cls = "") =>
   `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
@@ -170,23 +176,29 @@ const accounts = (t, cls = "") => `
     ${ACCOUNTS.map(([ic, label, href]) => `<a ${ext(href)} aria-label="${label}" title="${label}">${brand(ic)}</a>`).join("")}
   </div>`;
 
-const nav = (t, lang) => `
+/** `sub` is the sub-page being shown ("" for the home page), so the language switch stays on it. */
+const nav = (t, lang, sub = "") => {
+  const contrib = `${lang.path}${SITE.pages.contributors}`;
+  const here = sub === SITE.pages.contributors ? ' aria-current="page"' : "";
+  return `
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="${lang.path}" aria-label="Kurdish Tech">${mark()}<span>Kurdish Tech</span></a>
     <nav class="nav-links" id="nav-links" aria-label="${t.nav.menu}">
       <a href="${lang.path}#work">${t.nav.work}</a>
       <a href="${lang.path}#mission">${t.nav.mission}</a>
-      <a href="${lang.path}#join">${t.nav.join}</a>
+      <a href="${contrib}"${here}>${t.contributors.nav}</a>
       <a href="${lang.path}#contact">${t.nav.contact}</a>
+      <a class="nav-cta" href="${contrib}#ways">${t.contributors.cta}</a>
       ${accounts(t)}
       <div class="lang" role="group" aria-label="${t.nav.lang}">
-        ${LANGS.map((l) => `<a href="${l.path}" hreflang="${l.code}" lang="${l.code}" title="${l.label}"${l.code === lang.code ? ' aria-current="page"' : ""}>${l.short}</a>`).join("")}
+        ${LANGS.map((l) => `<a href="${l.path}${sub}" hreflang="${l.code}" lang="${l.code}" title="${l.label}"${l.code === lang.code ? ' aria-current="page"' : ""}>${l.short}</a>`).join("")}
       </div>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="${t.nav.menu}"><span></span><span></span></button>
   </div>
 </header>`;
+};
 
 const hero = (t) => `
 <section class="hero" id="top">
@@ -313,7 +325,7 @@ const mission = (t) => `
   </div>
 </section>`;
 
-const join = (t) => `
+const join = (t, lang) => `
 <section class="section" id="join">
   <div class="wrap">
     <div class="join reveal">
@@ -323,7 +335,8 @@ const join = (t) => `
       <p>${t.join.lead}</p>
       <ul class="roles">${t.join.roles.map((r) => `<li>${r}</li>`).join("")}</ul>
       <div class="actions">
-        <a class="btn btn-gold" ${ext(L.github)}>${icon("github")} ${t.join.github}</a>
+        <a class="btn btn-gold" href="${lang.path}${SITE.pages.contributors}">${t.contributors.join} ${arrow}</a>
+        <a class="btn btn-ghost" ${ext(L.github)}>${icon("github")} ${t.join.github}</a>
         <a class="btn btn-ghost" ${ext(L.telegram)}>${icon("telegram")} ${t.join.telegram}</a>
       </div>
     </div>
@@ -360,7 +373,7 @@ const contact = (t) => {
 </section>`;
 };
 
-const footer = (t, lang) => `
+const footer = (t, lang, sub = "") => `
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">
@@ -373,7 +386,7 @@ const footer = (t, lang) => `
     <div class="footer-bottom">
       <span>© ${SITE.year} Kurdish Tech · ${t.footer.rights}</span>
       <span class="footer-links">
-        ${LANGS.map((l) => `<a href="${l.path}" hreflang="${l.code}" lang="${l.code}">${l.label}</a>`).join("")}
+        ${LANGS.map((l) => `<a href="${l.path}${sub}" hreflang="${l.code}" lang="${l.code}">${l.label}</a>`).join("")}
         <a href="#top">${t.footer.top} ↑</a>
       </span>
     </div>
@@ -398,7 +411,7 @@ if(h.slice(0,2)==="#/"){location.replace("${FERHENG_PATH}"+h);return}
 if(matchMedia("(display-mode: standalone)").matches)location.replace("${FERHENG_PATH}")
 }catch(e){}})()`;
 
-const document = ({ t, lang, assets, body, path = lang.path, noindex = false }) => {
+const document = ({ t, lang, assets, body, sub = "", path = lang.path + sub, noindex = false }) => {
   const jsonld = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -418,8 +431,8 @@ const document = ({ t, lang, assets, body, path = lang.path, noindex = false }) 
 <title>${t.meta.title}</title>
 <meta name="description" content="${t.meta.description}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE.url}${path}">
-${LANGS.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE.url}${l.path}">`).join("\n")}
-<link rel="alternate" hreflang="x-default" href="${SITE.url}/">`}
+${LANGS.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE.url}${l.path}${sub}">`).join("\n")}
+<link rel="alternate" hreflang="x-default" href="${SITE.url}/${sub}">`}
 <meta name="theme-color" content="#0B0D12">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -461,11 +474,131 @@ ${stats(t)}
 ${work(t)}
 ${tokens(t)}
 ${mission(t)}
-${join(t)}
+${join(t, lang)}
 ${contact(t)}
 </main>
 ${footer(t, lang)}`,
   });
+
+// ── Contributors page ────────────────────────────────────────────────────────────────────────
+const contribHero = (c) => `
+<section class="phero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap phero-in">
+    <span class="kicker">${c.hero.kicker}</span>
+    <h1>${c.hero.title}</h1>
+    <p class="lead">${c.hero.lead}</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="#ways">${c.hero.primary} ${arrow}</a>
+      <a class="btn btn-ghost" href="#people">${c.hero.secondary}</a>
+    </div>
+  </div>
+</section>`;
+
+const person = (p) => `
+  <article class="person reveal">
+    <div class="person-top">
+      <span class="avatar" aria-hidden="true">${p.initials}</span>
+      <div>
+        <h3>${p.name}</h3>
+        <p class="person-org">${p.org}</p>
+      </div>
+    </div>
+    <ul class="person-tags">
+      <li class="is-role">${p.role}</li>
+      <li>${p.dialect}</li>
+    </ul>
+    <p class="person-body">${p.body}</p>
+    <div class="person-stats">
+      ${p.stats.map(([n, label]) => `<div><b data-count="${n}">${n}</b><span>${label}</span></div>`).join("")}
+    </div>
+    <a class="card-link person-link" ${ext(L[p.link])}>${p.linkLabel} ${arrow}</a>
+  </article>`;
+
+const people = (c) => `
+<section class="section section--tight" id="people">
+  <div class="wrap">
+    ${head(c.people.kicker, c.people.title, c.people.lead)}
+    <div class="people">
+      ${c.people.list.map(person).join("")}
+      <a class="seat reveal" style="--d:120ms" href="#start">
+        <span class="seat-ring">${icon("plus")}</span>
+        <h3>${c.people.seat.title}</h3>
+        <p>${c.people.seat.body}</p>
+        <span class="more">${c.people.seat.cta} ${arrow}</span>
+      </a>
+    </div>
+  </div>
+</section>`;
+
+/** Each way in: its icon, where its button goes, and the button's label key (default: "message us"). */
+const WAYS = [
+  ["review", "review", L.instagramDm],
+  ["voice", "mic", L.commonVoice],
+  ["code", "github", L.github],
+  ["translate", "translate", L.instagramDm],
+  ["design", "pen", L.instagramDm],
+  ["test", "bug", L.instagramDm],
+];
+
+const ways = (c) => `
+<section class="section band" id="ways">
+  <div class="wrap">
+    ${head(c.ways.kicker, c.ways.title, c.ways.lead)}
+    <div class="ways">
+      ${WAYS.map(([key, ic, href], i) => {
+        const w = c.ways.items[key];
+        return `
+      <a class="way reveal" style="--d:${(i % 3) * 90}ms" ${ext(href)}>
+        <span class="ico-wrap">${icon(ic)}</span>
+        <h3>${w.title}</h3>
+        <p>${w.body}</p>
+        <span class="more">${w.cta || c.ways.message} ${arrow}</span>
+      </a>`;
+      }).join("")}
+    </div>
+  </div>
+</section>`;
+
+const steps = (c) => `
+<section class="section" id="start">
+  <div class="wrap">
+    ${head(c.steps.kicker, c.steps.title)}
+    <ol class="steps">
+      ${c.steps.items.map((s, i) => `<li class="reveal" style="--d:${i * 110}ms"><span class="step-num">0${i + 1}</span><h3>${s.title}</h3><p>${s.body}</p></li>`).join("")}
+    </ol>
+    <div class="join cta-band reveal">
+      ${mark("join-mark")}
+      <h2>${c.band.title}</h2>
+      <p>${c.band.body}</p>
+      <div class="actions">
+        <a class="btn btn-gold" ${ext(L.instagramDm)}>${brand("instagram")} ${c.band.primary}</a>
+        <a class="btn btn-ghost" ${ext(L.github)}>${icon("github")} GitHub</a>
+        <a class="btn btn-ghost" ${ext(L.telegram)}>${icon("telegram")} Telegram</a>
+      </div>
+    </div>
+  </div>
+</section>`;
+
+export const renderContributors = (t, lang, assets) => {
+  const c = t.contributors;
+  const sub = SITE.pages.contributors;
+  return document({
+    t: { ...t, meta: c.meta },
+    lang,
+    assets,
+    sub,
+    body: `${nav(t, lang, sub)}
+<main id="main" class="page-contrib">
+${contribHero(c)}
+${people(c)}
+${ways(c)}
+${steps(c)}
+</main>
+${footer(t, lang, sub)}`,
+  });
+};
 
 export const renderNotFound = (t, lang, assets) =>
   document({

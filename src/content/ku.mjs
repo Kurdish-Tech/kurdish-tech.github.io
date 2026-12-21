@@ -115,6 +115,72 @@ export default {
     github: "Li GitHubê beşdar bibe",
     telegram: "Tevlî kanala Telegramê bibe",
   },
+  contributors: {
+    meta: {
+      title: "Hevkarên me · Kurdish Tech",
+      description: "Kesên ku di karên Kurdish Tech de beşdar bûne, û tu çawa dikarî bi me re amûr û daneyên vekirî ji bo kurdî ava bikî.",
+    },
+    nav: "Hevkar",
+    cta: "Beşdar bibe",
+    join: "Bi me re beşdar bibe",
+    hero: {
+      kicker: "Hevkarên me",
+      title: "Destên ku <em>bi me re</em> ava dikin",
+      lead: "Kurdish Tech karekî vekirî ye. Her kesê ku beşdar dibe, şopeke ku her kes jê sûd werdigire li pey xwe dihêle. Li vir em spasiya hevkarên xwe dikin û nîşan didin ka tu çawa dikarî tevlî wan bibî.",
+      primary: "Beşdar bibe",
+      secondary: "Hevkaran nas bike",
+    },
+    people: {
+      kicker: "Spas",
+      title: "Kesên ku <em>beşdar bûn</em>",
+      lead: "Em navên hevkarên xwe, bi razîbûna wan, li vir dinivîsin.",
+      list: [
+        {
+          name: "Aram Reşîd",
+          initials: "AR",
+          role: "Vekolîna daneyên soranî",
+          org: "Mamosteyê Zanîngeha Kerkûkê",
+          dialect: "Soranî",
+          body: "Wî 150 cotên hevokên soranî di sê geran de kontrol kirin, bêyî ku bersivên me bibîne. Bi vî awayî me kalîteya dataseta nirxandina rêzimanê piştrast kir, û têbiniyên wî hin cot nîşanî me dan ku divê ji nû ve bên kontrolkirin.",
+          stats: [
+            [150, "cotên hevokên soranî"],
+            [3, "gerên vekolînê"],
+          ],
+          link: "grammarEval",
+          linkLabel: "Dataseta nirxandina rêzimanê li Hugging Face",
+        },
+      ],
+      seat: { title: "Cihê te li vir e", body: "Em navê her hevkarî li vê rûpelê dinivîsin, eger ew razî be.", cta: "Dest pê bike" },
+    },
+    ways: {
+      kicker: "Çawa beşdar bibî",
+      title: "Ya ku <em>li te tê</em> hilbijêre",
+      lead: "Ji bo piraniya van karan zanîna teknîkî ne hewce ye. Bes e ku tu zaravayê xwe baş zanibî.",
+      message: "Ji me re binivîse",
+      items: {
+        review: { title: "Vekolîna daneyan", body: "Axêverên zikmakî hevok û peyvan bi zaravayê xwe kontrol dikin, wekî ku Aram Reşîd daneyên me yên soranî kontrol kirin." },
+        voice: { title: "Tomarkirina deng", body: "Li ser platforma vekirî ya Common Voice hevokên kurdî bi dengê xwe bixwîne. Dengê peyvan ê di Ferhengê de bi saya dengên vê platformê çêbû.", cta: "Li Common Voice tomar bike" },
+        code: { title: "Bernamesazî", body: "Hemû kodên me li GitHubê vekirî ne: xeletiyekê rast bike, amûrekê baştir bike an taybetmendiyeke nû pêşniyar bike.", cta: "GitHubê veke" },
+        translate: { title: "Werger û sererastkirin", body: "Alîkariya me bike ku wateyên ferhengê kontrol bikin û amûrên me di navbera kurdî, erebî û îngilîzî de wergerînin." },
+        design: { title: "Sêwirandin", body: "Navrû, îkon û weşanên ku amûrên kurdî xweşiktir û hêsantir dikin." },
+        test: { title: "Ceribandin", body: "Amûrên me biceribîne û ji me re bibêje çi baş naxebite. Her xeletiya ku tu ragihînî wan baştir dike." },
+      },
+    },
+    steps: {
+      kicker: "Destpêk",
+      title: "Tenê <em>sê gav</em>",
+      items: [
+        { title: "Ji me re binivîse", body: "Li Instagramê ji me re peyamekê bişîne: zaravayê te çi ye, û tu dixwazî bi çi alîkariyê bikî?" },
+        { title: "Karekî biçûk", body: "Em karekî kurt ê ku li gorî wextê te be ji te re dişînin, wekî kontrolkirina 50 hevokan." },
+        { title: "Navê te li vir", body: "Eger tu razî bî, em navê te û karê te li vê rûpelê zêde dikin." },
+      ],
+    },
+    band: {
+      title: "Werin em <em>bi hev re</em> ava bikin",
+      body: "Her beşdarî, çiqas biçûk be jî, kurdî di cîhana teknolojiyê de bihêztir dike.",
+      primary: "Li Instagramê ji me re binivîse",
+    },
+  },
   contact: {
     kicker: "Têkilî",
     title: "Em li vir in",

@@ -115,6 +115,72 @@ export default {
     github: "Contribute on GitHub",
     telegram: "Join the Telegram channel",
   },
+  contributors: {
+    meta: {
+      title: "Contributors · Kurdish Tech",
+      description: "The people who have contributed to Kurdish Tech, and how you can help build open tools and data for the Kurdish language.",
+    },
+    nav: "Contributors",
+    cta: "Contribute",
+    join: "Contribute with us",
+    hero: {
+      kicker: "Contributors",
+      title: "Hands that build <em>with us</em>",
+      lead: "Kurdish Tech is open work, and everyone who contributes leaves something the whole community can use. Here we thank the people who have helped, and show how you can join them.",
+      primary: "Contribute",
+      secondary: "Meet the contributors",
+    },
+    people: {
+      kicker: "Thank you",
+      title: "Who has <em>contributed</em>",
+      lead: "Everyone listed here has contributed to our work and agreed to be named.",
+      list: [
+        {
+          name: "Aram Rashid",
+          initials: "AR",
+          role: "Sorani data review",
+          org: "Lecturer, University of Kirkuk",
+          dialect: "Sorani",
+          body: "Reviewed 150 Sorani sentence pairs over three rounds without seeing our answers. That let us check the quality of our grammar evaluation set, and his notes pointed us to pairs that need another look.",
+          stats: [
+            [150, "Sorani sentence pairs"],
+            [3, "review rounds"],
+          ],
+          link: "grammarEval",
+          linkLabel: "Grammar evaluation set on Hugging Face",
+        },
+      ],
+      seat: { title: "Your name here", body: "Everyone who contributes is listed on this page, if they agree.", cta: "Get started" },
+    },
+    ways: {
+      kicker: "How to contribute",
+      title: "Pick what <em>suits you</em>",
+      lead: "Most of these need no technical background. Knowing your dialect well is enough.",
+      message: "Message us",
+      items: {
+        review: { title: "Data review", body: "Native speakers check sentences and words in their own dialect, the way Aram Rashid reviewed our Sorani data." },
+        voice: { title: "Voice recording", body: "Read Kurdish sentences aloud on the open Common Voice platform. Its voices are what made the pronunciation button in Ferheng possible.", cta: "Record on Common Voice" },
+        code: { title: "Code", body: "All our code is open on GitHub: fix a bug, improve a tool or suggest a new feature.", cta: "Open GitHub" },
+        translate: { title: "Translation and proofreading", body: "Help us check dictionary meanings and translate our tools between Kurdish, Arabic and English." },
+        design: { title: "Design", body: "Interfaces, icons and posts that make Kurdish tools better looking and easier to use." },
+        test: { title: "Testing", body: "Try our tools and tell us what doesn't work. Every bug you report makes them better." },
+      },
+    },
+    steps: {
+      kicker: "Getting started",
+      title: "Just <em>three steps</em>",
+      items: [
+        { title: "Message us", body: "Send us a message on Instagram: which dialect do you speak, and what would you like to help with?" },
+        { title: "A small task", body: "We send you a short task that fits your time, such as reviewing 50 sentences." },
+        { title: "Your name here", body: "With your consent, we add your name and role to this page." },
+      ],
+    },
+    band: {
+      title: "Let's build it <em>together</em>",
+      body: "Every contribution, however small, makes Kurdish stronger in technology.",
+      primary: "Message us on Instagram",
+    },
+  },
   contact: {
     kicker: "Contact",
     title: "Let’s talk",

@@ -1812,3 +1812,490 @@ html[lang="ar"] .nf h1 {
     transition-delay: 0ms !important;
   }
 }
+
+/* ── Nav: the contribute button and the current page ──────────────────── */
+.nav-links > a.nav-cta {
+  order: 3;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f8c962, #e8a22a);
+  color: #1a1408;
+  font-size: 14.5px;
+  font-weight: 800;
+  box-shadow: 0 8px 26px -10px rgba(242, 179, 61, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+html[lang="ar"] .nav-links > a.nav-cta {
+  font-family: var(--ar);
+}
+.nav-links > a.nav-cta::after {
+  display: none;
+}
+.nav-links > a.nav-cta:hover {
+  color: #1a1408;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px -10px rgba(242, 179, 61, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.nav-links > .social,
+.nav-links > .lang {
+  order: 4;
+}
+.nav-links > a[aria-current="page"] {
+  color: var(--paper);
+}
+.nav-links > a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ── Contributors page ─────────────────────────────────────────────────── */
+.phero {
+  position: relative;
+  isolation: isolate;
+  padding: 200px 0 120px;
+  overflow: hidden;
+  text-align: center;
+}
+.phero .hero-bg,
+[dir="rtl"] .phero .hero-bg {
+  -webkit-mask-image: radial-gradient(ellipse 55% 75% at 50% 30%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(ellipse 55% 75% at 50% 30%, #000 10%, transparent 72%);
+}
+.phero .hero-glow {
+  inset-inline-end: auto;
+  left: 50%;
+  top: 0;
+  width: 1100px;
+  height: 1100px;
+  transform: translate(-50%, -48%);
+}
+.phero-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.phero-in > * {
+  animation: rise 1.1s var(--ease) both;
+}
+.phero-in > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+.phero-in > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+.phero-in > :nth-child(4) {
+  animation-delay: 0.36s;
+}
+.phero .kicker::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.phero h1 {
+  max-width: 13em;
+  margin: 26px 0 26px;
+  font-family: var(--display);
+  font-size: clamp(46px, 6.6vw, 100px);
+  font-weight: 340;
+  font-variation-settings: "opsz" 144;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+html[lang="ar"] .phero h1 {
+  font: 800 clamp(40px, 5.6vw, 80px) / 1.25 var(--ar);
+  letter-spacing: 0;
+}
+.phero .lead {
+  max-width: 38em;
+}
+.phero .actions {
+  justify-content: center;
+}
+
+.section--tight {
+  padding-top: 40px;
+}
+.page-contrib .head {
+  margin-inline: auto;
+  text-align: center;
+}
+.page-contrib .head p {
+  margin-inline: auto;
+}
+.page-contrib .head .kicker::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* People: one card per contributor, and an open seat beside them */
+.people {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 18px;
+}
+.person {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 3.6vw, 48px);
+  border: 1px solid rgba(242, 179, 61, 0.24);
+  border-radius: var(--radius);
+  background: radial-gradient(700px 320px at 100% 0%, rgba(242, 179, 61, 0.13), transparent 60%),
+    radial-gradient(500px 260px at 0% 100%, rgba(215, 55, 47, 0.08), transparent 60%), linear-gradient(180deg, var(--card-2), var(--card));
+}
+[dir="rtl"] .person {
+  background: radial-gradient(700px 320px at 0% 0%, rgba(242, 179, 61, 0.13), transparent 60%),
+    radial-gradient(500px 260px at 100% 100%, rgba(215, 55, 47, 0.08), transparent 60%), linear-gradient(180deg, var(--card-2), var(--card));
+}
+.person-top {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe29a, #f2b33d 52%, #c47f14);
+  color: #1a1408;
+  font: 500 32px/1 var(--display);
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 7px rgba(242, 179, 61, 0.1), 0 0 0 8px rgba(242, 179, 61, 0.22), 0 22px 50px -16px rgba(242, 179, 61, 0.7);
+}
+html[lang="ar"] .avatar {
+  font: 800 38px/1 var(--ar);
+}
+.person h3 {
+  font: 800 clamp(26px, 2.6vw, 34px) / 1.2 var(--sans);
+  letter-spacing: -0.015em;
+}
+html[lang="ar"] .person h3 {
+  font-family: var(--ar);
+  letter-spacing: 0;
+}
+.person-org {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.person-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.person-tags li {
+  padding: 6px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+}
+.person-tags .is-role {
+  border-color: rgba(242, 179, 61, 0.4);
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+.person-body {
+  max-width: 40em;
+  margin-top: 22px;
+  color: var(--text);
+  font-size: 17px;
+}
+.person-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 56px;
+  margin-top: 30px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.person-stats b {
+  display: block;
+  color: var(--paper);
+  font: 300 clamp(46px, 4.4vw, 64px) / 1 var(--display);
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.035em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.person-stats span {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.person-link {
+  position: relative;
+  margin-top: 30px;
+}
+.person-link::after {
+  display: none;
+}
+.person-link:hover .ico-arrow {
+  transform: translateX(4px);
+}
+[dir="rtl"] .person-link:hover .ico-arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+
+.seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 28px;
+  border: 1.5px dashed rgba(242, 179, 61, 0.3);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.012);
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.35s, background 0.35s;
+}
+.seat:hover {
+  border-color: rgba(242, 179, 61, 0.65);
+  background: rgba(242, 179, 61, 0.04);
+}
+.seat-ring {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 8px;
+  border: 1.5px dashed rgba(242, 179, 61, 0.55);
+  border-radius: 50%;
+  color: var(--gold);
+  transition: transform 0.6s var(--ease), background 0.35s;
+}
+.seat-ring .ico {
+  width: 30px;
+  height: 30px;
+}
+.seat:hover .seat-ring {
+  transform: rotate(90deg);
+  background: var(--gold-soft);
+}
+.seat h3 {
+  font: 700 23px/1.3 var(--sans);
+}
+html[lang="ar"] .seat h3 {
+  font-family: var(--ar);
+}
+.seat p {
+  max-width: 19em;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 700;
+}
+.more .ico-arrow {
+  transition: transform 0.4s var(--ease);
+}
+.seat:hover .more .ico-arrow,
+.way:hover .more .ico-arrow {
+  transform: translateX(4px);
+}
+[dir="rtl"] .seat:hover .more .ico-arrow,
+[dir="rtl"] .way:hover .more .ico-arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+
+/* Ways in: six roles, each card a link to where that work starts */
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.way {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 30px 28px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  color: var(--text);
+  text-decoration: none;
+}
+.js .way.reveal.in {
+  transition: opacity 1.1s var(--ease), transform 0.5s var(--ease), border-color 0.35s, box-shadow 0.5s var(--ease);
+}
+.way:hover,
+.js .way.reveal.in:hover {
+  border-color: rgba(242, 179, 61, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+}
+.way .ico-wrap {
+  margin-bottom: 6px;
+}
+.way h3 {
+  font: 700 20px/1.35 var(--sans);
+}
+html[lang="ar"] .way h3 {
+  font-family: var(--ar);
+}
+.way p {
+  flex: 1;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+html[lang="ar"] .way p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Getting started: three numbered steps on one line */
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin: 0 0 110px;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  inset-inline: 16.6%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242, 179, 61, 0.45) 12%, rgba(242, 179, 61, 0.45) 88%, transparent);
+}
+.step-num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 24px;
+  border: 1px solid rgba(242, 179, 61, 0.5);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--gold);
+  font: 500 19px var(--display);
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 0 8px var(--bg);
+}
+.steps h3 {
+  margin-bottom: 10px;
+  font: 700 21px/1.35 var(--sans);
+}
+html[lang="ar"] .steps h3 {
+  font-family: var(--ar);
+}
+.steps p {
+  max-width: 20em;
+  margin-inline: auto;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.cta-band {
+  text-align: center;
+}
+.cta-band > p {
+  margin-inline: auto;
+}
+.cta-band .actions {
+  justify-content: center;
+}
+.cta-band h2 {
+  margin-top: 0;
+}
+
+@media (max-width: 1080px) {
+  .ways {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .people {
+    grid-template-columns: 1fr;
+  }
+  .seat {
+    padding: 36px 24px;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav-links > a.nav-cta {
+    order: 0;
+    justify-content: center;
+    min-height: 52px;
+    margin-top: 18px;
+    padding: 0 18px;
+    border-bottom: 0;
+    font-size: 17px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .steps::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .phero {
+    padding: 140px 0 70px;
+  }
+  .ways {
+    grid-template-columns: 1fr;
+  }
+  .person-top {
+    gap: 16px;
+  }
+  .avatar {
+    width: 68px;
+    height: 68px;
+    font-size: 25px;
+  }
+  html[lang="ar"] .avatar {
+    font-size: 30px;
+  }
+  .person-stats {
+    gap: 18px 40px;
+  }
+  .steps {
+    margin-bottom: 80px;
+  }
+}
+
+/* Between the phone menu and a full desktop row there is no room for the icons as well:
+   they stay in the contact section and footer, and the brand never wraps. */
+.brand {
+  white-space: nowrap;
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .nav-links {
+    gap: 22px;
+  }
+  .nav-in .social {
+    display: none;
+  }
+}
