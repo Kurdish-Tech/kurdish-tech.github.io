@@ -14,11 +14,11 @@ await rm(dist, { recursive: true, force: true });
 await cp(path.join(root, "public"), dist, { recursive: true });
 
 const css = await readFile(path.join(root, "src/styles.css"), "utf8");
-const js = await readFile(path.join(root, "src/main.js"), "utf8");
 await mkdir(path.join(dist, "assets"), { recursive: true });
 await writeFile(path.join(dist, "assets/styles.css"), css);
+const js = await readFile(path.join(root, "src/main.js"), "utf8");
 await writeFile(path.join(dist, "assets/main.js"), js);
-const assets = { css: hash(css), js: hash(js) };
+const assets = { css: hash(css), js: hash(js), words: hash(await readFile(path.join(root, "public/assets/words.json"))) };
 
 // Every page, per language: [path under the language root, renderer]. "" is the home page.
 const PAGES = [

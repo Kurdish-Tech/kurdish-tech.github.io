@@ -7,6 +7,7 @@
     "dev": "node dev.mjs",
     "build": "node build.mjs",
     "logo": "python scripts/make-logo.py",
+    "words": "node scripts/make-words.mjs",
     "og": "node scripts/make-og.mjs"
   },
   "engines": {

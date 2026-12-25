@@ -12,7 +12,7 @@ const port = Number(process.env.PORT) || 4321;
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml", ".png": "image/png", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8",
-  ".json": "application/json", ".ico": "image/x-icon", ".webp": "image/webp",
+  ".json": "application/json", ".ico": "image/x-icon", ".webp": "image/webp", ".mp3": "audio/mpeg",
 };
 const RELOAD = '<script>new EventSource("/__reload").onmessage = () => location.reload();</script>';
 const clients = new Set();
