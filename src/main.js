@@ -168,7 +168,7 @@
 
     // Sound. The rays follow the recording itself.
     let audio, analyser, freq, source, current = 0, heard = false, level = 0, punch = 0, lastEcho = 0, echoes = [];
-    const sent = {}, bytes = (src) => (sent[src] ??= fetch(src).then((r) => r.arrayBuffer()));
+    const sent = {}, bytes = (src) => (sent[src] ??= fetch(src).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).catch((e) => { delete sent[src]; throw e; }));
     const loaded = {}, bands = new Float32Array(N), chips = $$("button", words);
     const show = (i) => {
       current = i;
@@ -204,7 +204,7 @@
       }
     }
     // Seven files, 30 KB together: ready before the first press.
-    addEventListener("load", () => setTimeout(() => chips.forEach((b) => bytes(b.dataset.src).catch(() => delete sent[b.dataset.src])), 600));
+    addEventListener("load", () => setTimeout(() => chips.forEach((b) => bytes(b.dataset.src).catch(() => {})), 600));
     // Pressing the sun says the word; pressing again moves on to the next one.
     say.addEventListener("click", () => speak(heard ? (current + 1) % chips.length : current));
     chips.forEach((b, i) => b.addEventListener("click", () => speak(i)));
@@ -382,7 +382,7 @@
     const plain = (s) => s.normalize("NFC").toLocaleLowerCase("en").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/\u064A|\u0649/g, "ی").replace(/\u0643/g, "ک").trim();
     const fold = (s) => plain(s).replace(/[îı]/g, "i").replace(/ê/g, "e").replace(/û/g, "u").replace(/ş/g, "s").replace(/ç/g, "c");
     // Never offered while someone is still typing; the full word still finds them.
-    const RUDE = /ضرط|فساء|خصي|جماع|قضیب|فرج|مهبل|عاهر|دعار|زانی|زنا|شرج|براز|غائط|بول|لواط|قحب|شهو|جنس|نکح|ثدی|^(kîr|quz|qûn|gan|tir+|fis|gû|mîz)$/;
+    const RUDE = /ضرط|قضیب|مهبل|عاهر|دعار|داعر|شرج|غائط|لواط|قحب|شهوة|شهوان|نکح|ثدی|بظر|طیز|تغوط|استمناء|اغتصاب|(^|[ (])(ال)?(فساء|خصی|خصیة|مخصی|جماع|فرج|زانی|زانیة|زنا|زناء|زنی|براز|بول|تبول|جنسی|نشوة جنسیة|حلمة|عانة|ایلاج|منی|قواد|دیوث|زب|خراء|شاذ|ناک|ناکح)($|[ )])|^(kîr|quz|kus|kuz|qûn|qûnder|qûnfiroş|kulêmek|anûs|zotik|gan|tir+|fis|gû|mîz)$/;
     let index, turn = 0;
     const load = () =>
       (index ??= fetch(box.dataset.index)
@@ -390,7 +390,7 @@
         .then((data) => {
           const all = [];
           for (const d in data)
-            for (const [w, ...means] of data[d]) all.push({ d, w, means, p: plain(w), f: fold(w), a: means.map(plain), n: all.length, rude: means.some((x) => RUDE.test(plain(x))) });
+            for (const [w, ...means] of data[d]) all.push({ d, w, means, p: plain(w), f: fold(w), a: means.map(plain), n: all.length, rude: [w, ...means].some((x) => RUDE.test(plain(x))) });
           return all;
         })
         .catch(() => {
